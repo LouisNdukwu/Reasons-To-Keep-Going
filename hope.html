@@ -103,6 +103,79 @@
                 Maybe Your Reason Is...
             </h2>
 
+        <!-- =========================
+            READING RESOURCES API
+            ========================= -->
+
+        <section class="reading-resources" id="reading-resources">
+
+            <h2>Books That Can Inspire You</h2>
+
+                <p>
+                    Explore books about resilience, hope, personal growth,
+                    and finding strength through difficult moments.
+                </p>
+
+        <!-- Search form for finding books through Open Library -->
+        <form id="book-search-form">
+
+            <label for="book-search">
+                What would you like to read about?
+            </label>
+
+            <input
+                type="search"
+                id="book-search"
+                placeholder="Try resilience, hope, or personal growth..."
+                required
+            >
+
+            <button type="submit" class="button" id="book-search-button">
+                Search Books
+            </button>
+
+        </form>
+
+        <!-- Quick searches for the live presentation -->
+        <div class="book-suggestions">
+
+            <button type="button" data-book-query="resilience">
+                Resilience
+            </button>
+
+            <button type="button" data-book-query="hope">
+                Hope
+            </button>
+
+            <button type="button" data-book-query="personal growth">
+                Personal Growth
+            </button>
+
+            <button type="button" data-book-query="overcoming adversity">
+                Overcoming Adversity
+            </button>
+
+            <button type="button" data-book-query="Motivation">
+                Motivation
+            </button>
+
+        </div>
+
+        <!-- Displays loading messages, errors, and search results -->
+            <p id="book-search-status" role="status" aria-live="polite">
+                Search for a topic to discover books.
+            </p>
+
+        <!-- JavaScript inserts the returned book cards here -->
+        <div id="book-results" class="book-grid" aria-live="polite"></div>
+
+            <p class="book-disclaimer">
+                These books are general reading suggestions.
+                They are not a substitute for professional support or care.
+            </p>
+
+        </section>
+
 
             <!-- Reason 1 -->
 
@@ -273,6 +346,9 @@
         </p>
 
     </footer>
+
+    <!-- Connects the Reading Resources feature to the Open Library API. -->
+    <script src="reading-resources.js"></script>
 
 </body>
 

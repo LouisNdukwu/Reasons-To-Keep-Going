@@ -91,6 +91,18 @@
 
                 <p class="letter-privacy">Do not include names, addresses, contact details, private information, graphic descriptions of self-harm or suicide, or requests for direct contact.</p>
 
+                <!-- Cloudflare Turnstile adds an anti-bot challenge. Its token is sent to the server for verification. -->
+                <div class="turnstile-container">
+                    <div
+                        class="cf-turnstile"
+                        data-sitekey="0x4AAAAAAGaD7D-3nq-b5MGA"
+                        data-callback="handleTurnstileSuccess"
+                        data-expired-callback="handleTurnstileExpired"
+                        data-error-callback="handleTurnstileError">
+                    </div>
+                    <p id="captcha-status" role="status" aria-live="polite">Complete the security check before submitting your letter.</p>
+                </div>
+
                 <button type="submit" class="button">Submit for Review</button>
                 <button type="reset" class="button secondary">Clear Draft</button>
             </form>
@@ -118,6 +130,8 @@
     </footer>
 
     <script src="supabase-config.js"></script>
+    <!-- Load the local logic first so the Turnstile callbacks exist when Cloudflare loads. -->
     <script src="letters.js"></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Letters of Hope | Reasons to Keep Going</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="letters-rate-limit.css">
 </head>
 <body>
     <header>
@@ -34,7 +35,6 @@
             <h2>A little encouragement for today</h2>
             <p>Community letters appear here only after moderation. The sample letters are clearly labelled and are not submissions from real users.</p>
             <p id="library-status" role="status" aria-live="polite">Loading approved community letters...</p>
-
             <label for="letter-filter">Choose a theme</label>
             <select id="letter-filter">
                 <option value="all">All letters</option>
@@ -42,10 +42,8 @@
                 <option value="loneliness">Feeling alone</option>
                 <option value="strength">Strength</option>
             </select>
-
             <h3>Approved community letters</h3>
             <div class="letter-grid" id="letter-grid" aria-live="polite"></div>
-
             <h3>Sample letters</h3>
             <div class="letter-grid" id="sample-letter-grid">
                 <article class="letter-card" data-theme="hope">
@@ -73,11 +71,9 @@
         <section class="write-letter" id="write-letter">
             <h2>Write a letter for someone</h2>
             <p>Your letter is submitted privately for review. It will not appear publicly unless a moderator approves it.</p>
-
             <form id="letter-form">
                 <label for="letter-title">Letter title</label>
                 <input type="text" id="letter-title" maxlength="80" placeholder="A reminder for a difficult day" required>
-
                 <label for="letter-theme">Choose a theme</label>
                 <select id="letter-theme" required>
                     <option value="">Choose a theme...</option>
@@ -85,27 +81,33 @@
                     <option value="loneliness">Feeling alone</option>
                     <option value="strength">Strength</option>
                 </select>
-
                 <label for="letter-message">Your letter</label>
                 <textarea id="letter-message" rows="8" maxlength="1500" placeholder="Write an encouraging message..." required></textarea>
-
                 <p class="letter-privacy">Do not include names, addresses, contact details, private information, graphic descriptions of self-harm or suicide, or requests for direct contact.</p>
 
-                <!-- Cloudflare Turnstile adds an anti-bot challenge. Its token is sent to the server for verification. -->
+                <!-- Cloudflare Turnstile provides an anti-bot challenge before submission. -->
                 <div class="turnstile-container">
-                    <div
-                        class="cf-turnstile"
-                        data-sitekey="0x4AAAAAAGaD7D-3nq-b5MGA"
-                        data-callback="handleTurnstileSuccess"
-                        data-expired-callback="handleTurnstileExpired"
-                        data-error-callback="handleTurnstileError">
-                    </div>
+                    <div class="cf-turnstile"
+                         data-sitekey="0x4AAAAAAGaD7D-3nq-b5MGA"
+                         data-callback="handleTurnstileSuccess"
+                         data-expired-callback="handleTurnstileExpired"
+                         data-error-callback="handleTurnstileError"></div>
                     <p id="captcha-status" role="status" aria-live="polite">Complete the security check before submitting your letter.</p>
                 </div>
 
                 <button type="submit" class="button">Submit for Review</button>
                 <button type="reset" class="button secondary">Clear Draft</button>
             </form>
+
+            <!-- This friendly panel appears only when the server returns HTTP 429. -->
+            <section id="rate-limit-notice" class="rate-limit-notice" role="status" aria-live="polite" hidden>
+                <h3>Your words matter. ❤️</h3>
+                <p>You've shared three letters recently. To help keep this space safe and welcoming for everyone, we've temporarily paused additional submissions.</p>
+                <p class="rate-limit-countdown-label">Time until you can submit again</p>
+                <p id="rate-limit-countdown" class="rate-limit-countdown">Calculating...</p>
+                <p id="rate-limit-detail">Your draft is still here. You can keep reading approved letters while you wait.</p>
+                <a class="button secondary" href="#letter-library">Read approved letters</a>
+            </section>
 
             <div id="letter-preview" class="letter-preview" hidden>
                 <h3>Your letter preview</h3>
@@ -130,7 +132,6 @@
     </footer>
 
     <script src="supabase-config.js"></script>
-    <!-- Load the local logic first so the Turnstile callbacks exist when Cloudflare loads. -->
     <script src="letters.js"></script>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>

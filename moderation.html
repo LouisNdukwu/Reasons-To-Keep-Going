@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Moderator Dashboard | Reasons to Keep Going</title>
+
+    <!-- Load the dashboard's stylesheet. -->
+    <link rel="stylesheet" href="moderation.css">
+</head>
+
+<body>
+
+    <header class="moderator-header">
+        <a href="index.html" class="brand">
+            Reasons to Keep Going
+        </a>
+
+        <span class="private-label">Private Moderator Area</span>
+    </header>
+
+    <main class="moderator-main">
+
+        <section class="intro">
+            <p class="eyebrow">Letters of Hope</p>
+            <h1>Moderator Dashboard</h1>
+            <p>Review community letters before they appear in the public library.</p>
+        </section>
+
+        <!-- Sign-in panel shown to signed-out visitors. -->
+        <section id="login-panel" class="panel">
+            <h2>Moderator Sign In</h2>
+
+            <p>
+                This area is restricted to authorized moderators.
+                Public registration is not available.
+            </p>
+
+            <form id="login-form">
+
+                <label for="moderator-email">Email Address</label>
+                <input
+                    id="moderator-email"
+                    type="email"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="moderator-password">Password</label>
+                <input
+                    id="moderator-password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button class="primary-button" type="submit">
+                    Sign In
+                </button>
+
+                <p id="login-status" class="status" role="status"></p>
+
+            </form>
+        </section>
+
+        <!-- Dashboard shown after a successful sign-in. -->
+        <section id="dashboard-panel" hidden>
+
+            <div class="dashboard-toolbar">
+
+                <div>
+                    <h2>Pending Letters</h2>
+                    <p id="moderator-identity" class="muted"></p>
+                </div>
+
+                <div class="toolbar-actions">
+                    <button
+                        id="refresh-button"
+                        class="secondary-button"
+                        type="button"
+                    >
+                        Refresh Queue
+                    </button>
+
+                    <button
+                        id="sign-out-button"
+                        class="secondary-button"
+                        type="button"
+                    >
+                        Sign Out
+                    </button>
+                </div>
+
+            </div>
+
+            <p id="queue-status" class="status" role="status">
+                Loading pending letters...
+            </p>
+
+            <div id="pending-letters" class="pending-list"></div>
+
+        </section>
+
+        <!-- Shown if the signed-in account is not an authorized moderator. -->
+        <section id="access-denied-panel" class="panel" hidden>
+
+            <h2>Moderator Access Required</h2>
+
+            <p id="access-denied-message">
+                This account is not authorized to review letters.
+            </p>
+
+            <button
+                id="denied-sign-out-button"
+                class="secondary-button"
+                type="button"
+            >
+                Sign Out
+            </button>
+
+        </section>
+
+        <p class="security-note">
+            Pending letters are private. Approved letters can appear in the
+            public library. Rejection reasons are stored privately.
+        </p>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Reasons to Keep Going</p>
+    </footer>
+
+    <!-- Load the Supabase JavaScript library first. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Load your existing Supabase project URL and public key. -->
+    <script src="supabase-config.js"></script>
+
+    <!-- Load the moderator dashboard logic last. -->
+    <script src="moderation.js"></script>
+
+</body>
+</html>

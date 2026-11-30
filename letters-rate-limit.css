@@ -1,0 +1,39 @@
+/* Rate-limit message styling for the Letters of Hope page. */
+.rate-limit-notice {
+    max-width: 760px;
+    margin: 28px auto 0;
+    padding: 26px;
+    border: 1px solid #d8d8d8;
+    border-left: 5px solid #555;
+    border-radius: 12px;
+    background: #fff;
+    line-height: 1.7;
+}
+
+.rate-limit-notice h3 {
+    margin-bottom: 12px;
+}
+
+.rate-limit-countdown-label {
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+.rate-limit-countdown {
+    margin: 4px 0 12px;
+    font-size: clamp(2rem, 7vw, 3rem);
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+}
+
+.rate-limit-notice .button {
+    margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+    .rate-limit-notice {
+        margin: 22px 15px 0;
+        padding: 20px;
+    }
+}

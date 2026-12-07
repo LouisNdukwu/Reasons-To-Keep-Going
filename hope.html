@@ -37,32 +37,13 @@
             <!-- Navigation menu -->
             <ul>
 
-                <li>
-                    <a href="index.html">Home</a>
-                </li>
-
-                <li>
-                    <a href="hope.html">Find Hope</a>
-                </li>
-
-                <li>
-                    <a href="speak.html">Speak Up</a>
-                </li>
-
-                <li>
-                    <a href="support.html">Get Support</a>
-                </li>
-
-                <li>
-                    <a href="help-someone.html">Help Someone</a>
-                </li>
-
-                <li>
-                    <a href="letters.html">Letters of Hope</a>
-                </li>
-
+                <li><a href="index.html">Home</a></li>
                 <li><a href="about.html" class="active">About</a></li>
-
+                <li><a href="speak.html">Speak Up</a></li>
+                <li><a href="hope.html" class="active" aria-current="page">Find Hope</a></li>
+                <li><a href="help-someone.html">Help Someone</a></li>
+                <li><a href="letters.html">Letters of Hope</a></li>
+                <li><a href="support.html">Get Support</a></li>
             </ul>
 
         </nav>
@@ -94,88 +75,14 @@
 
 
         <!-- =========================
-             REASONS SECTION
-             ========================= -->
+            REASONS SECTION
+            ========================= -->
 
         <section class="reasons">
 
             <h2>
                 Maybe Your Reason Is...
             </h2>
-
-        <!-- =========================
-            READING RESOURCES API
-            ========================= -->
-
-        <section class="reading-resources" id="reading-resources">
-
-            <h2>Books That Can Inspire You</h2>
-
-                <p>
-                    Explore books about resilience, hope, personal growth,
-                    and finding strength through difficult moments.
-                </p>
-
-        <!-- Search form for finding books through Open Library -->
-        <form id="book-search-form">
-
-            <label for="book-search">
-                What would you like to read about?
-            </label>
-
-            <input
-                type="search"
-                id="book-search"
-                placeholder="Try resilience, hope, or personal growth..."
-                required
-            >
-
-            <button type="submit" class="button" id="book-search-button">
-                Search Books
-            </button>
-
-        </form>
-
-        <!-- Quick searches for the live presentation -->
-        <div class="book-suggestions">
-
-            <button type="button" data-book-query="resilience">
-                Resilience
-            </button>
-
-            <button type="button" data-book-query="hope">
-                Hope
-            </button>
-
-            <button type="button" data-book-query="personal growth">
-                Personal Growth
-            </button>
-
-            <button type="button" data-book-query="overcoming adversity">
-                Overcoming Adversity
-            </button>
-
-            <button type="button" data-book-query="Motivation">
-                Motivation
-            </button>
-
-        </div>
-
-        <!-- Displays loading messages, errors, and search results -->
-            <p id="book-search-status" role="status" aria-live="polite">
-                Search for a topic to discover books.
-            </p>
-
-        <!-- JavaScript inserts the returned book cards here -->
-        <div id="book-results" class="book-grid" aria-live="polite"></div>
-
-            <p class="book-disclaimer">
-                These books are general reading suggestions.
-                They are not a substitute for professional support or care.
-            </p>
-
-        </section>
-
 
             <!-- Reason 1 -->
 
@@ -305,9 +212,93 @@
         </section>
 
 
+        <!-- =========================================
+            READING RESOURCES SECTION
+            Uses the Open Library API to find books
+            about hope, resilience, and personal growth.
+            ========================================= -->
+
+        <section class="reading-resources" id="reading-resources">
+
+            <!-- Introduces the book recommendation feature. -->
+            <h2>Books That Can Inspire You</h2>
+
+            <p>
+                Explore books about resilience, hope, personal growth,
+                and finding strength through difficult moments.
+            </p>
+
+            <!-- Search form: visitors enter a topic to find books. -->
+            <form id="book-search-form">
+
+                <label for="book-search">
+                    What would you like to read about?
+                </label>
+
+                <input
+                    type="search"
+                    id="book-search"
+                    placeholder="Try resilience, hope, or personal growth..."
+                    required
+                >
+
+                <button type="submit" class="button" id="book-search-button">
+                    Search Books
+                </button>
+
+            </form>
+
+            <!-- Quick-search buttons provide ready-made topics. -->
+            <div class="book-suggestions">
+
+                <button type="button" data-book-query="resilience">
+                    Resilience
+                </button>
+
+                <button type="button" data-book-query="hope">
+                    Hope
+                </button>
+
+                <button type="button" data-book-query="personal growth">
+                    Personal Growth
+                </button>
+
+                <button type="button" data-book-query="overcoming adversity">
+                    Overcoming Adversity
+                </button>
+
+                <button type="button" data-book-query="Motivation">
+                    Motivation
+                </button>
+
+            </div>
+
+                <!-- JavaScript displays loading messages and search errors here. -->
+                <p id="book-search-status" role="status" aria-live="polite">
+                    Search for a topic to discover books.
+                </p>
+
+                <!-- JavaScript inserts the books returned by Open Library here. -->
+                <div id="book-results" class="book-grid" aria-live="polite"></div>
+
+                    <!-- Reminds visitors that book suggestions are not professional care. -->
+                    <p class="book-disclaimer">
+                        These books are general reading suggestions.
+                    </p>
+
+                    <p class="book-disclaimer">
+                        They are not a substitute for professional support or care.
+                    </p>
+
+            </div>
+
+        </section>
+
+
+
         <!-- =========================
-             SUPPORT SECTION
-             ========================= -->
+            SUPPORT SECTION
+            ========================= -->
 
         <section class="hope-support">
 

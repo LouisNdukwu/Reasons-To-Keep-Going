@@ -13,12 +13,12 @@
             <a href="index.html" class="logo">Reasons to Keep Going</a>
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="hope.html">Find Hope</a></li>
+                <li><a href="about.html" class="active">About</a></li>
                 <li><a href="speak.html">Speak Up</a></li>
-                <li><a href="support.html">Get Support</a></li>
+                <li><a href="hope.html">Find Hope</a></li>
                 <li><a href="help-someone.html">Help Someone</a></li>
                 <li><a href="letters.html" class="active" aria-current="page">Letters of Hope</a></li>
-                <li><a href="about.html">About</a></li>
+                <li><a href="support.html">Get Support</a></li>
             </ul>
         </nav>
     </header>
@@ -42,31 +42,107 @@
                 <option value="loneliness">Feeling alone</option>
                 <option value="strength">Strength</option>
             </select>
+            
+            <!-- =========================================
+                APPROVED COMMUNITY LETTERS
+                Real visitor submissions appear here only
+                after a moderator approves them.
+                ========================================= -->
+
             <h3>Approved community letters</h3>
+
+            <!-- JavaScript inserts approved letters into this container. -->
             <div class="letter-grid" id="letter-grid" aria-live="polite"></div>
-            <h3>Sample letters</h3>
-            <div class="letter-grid" id="sample-letter-grid">
-                <article class="letter-card" data-theme="hope">
-                    <p class="letter-theme">A little hope · Sample</p>
-                    <h3>Dear person having a hard day,</h3>
-                    <p>You do not need to have your whole life figured out today. Give yourself permission to take things one step at a time. A difficult chapter is not the whole story, and you deserve the chance to see what comes next.</p>
-                    <p class="letter-signature">From, someone rooting for you</p>
-                </article>
-                <article class="letter-card" data-theme="loneliness">
-                    <p class="letter-theme">You are not alone · Sample</p>
-                    <h3>To whoever needs to hear this,</h3>
-                    <p>Feeling alone can make it seem as though nobody understands. Your feelings still matter. You deserve people who listen, care, and make room for you. Reaching out to one safe person can be a beginning.</p>
-                    <p class="letter-signature">From, a fellow human</p>
-                </article>
-                <article class="letter-card" data-theme="strength">
-                    <p class="letter-theme">Quiet strength · Sample</p>
-                    <h3>Dear friend,</h3>
-                    <p>Strength is not always looking confident or having everything under control. Sometimes it is getting through today, admitting that things are hard, or allowing someone to help you. Those things count too.</p>
-                    <p class="letter-signature">From, someone who believes in you</p>
-                </article>
-            </div>
+
+
+            <!-- =========================================
+                SAMPLE LETTERS
+                These examples are not real submissions.
+                They help visitors understand the feature.
+                ========================================= -->
+
+            <section class="sample-letter-section"
+                    aria-labelledby="sample-letters-heading">
+
+                <h3 id="sample-letters-heading">A Few Sample Letters</h3>
+
+                <p class="sample-letter-note">
+                    These examples were written by the Reasons to Keep Going
+                    team. They are not real visitor submissions.
+                </p>
+
+                <!-- Sample letters are kept separate from approved submissions. -->
+                <div class="letter-grid" id="sample-letter-grid">
+
+                    <!-- Sample letter about hope. -->
+                    <article class="letter-card sample-letter-card"
+                            data-theme="hope">
+
+                        <p class="letter-theme">A little hope · Sample</p>
+
+                        <h3>Dear person having a hard day,</h3>
+
+                        <p>
+                            You do not need to have your whole life figured out
+                            today. Give yourself permission to take things one
+                            step at a time. A difficult chapter is not the whole
+                            story, and you deserve the chance to see what comes next.
+                        </p>
+
+                        <p class="letter-signature">
+                            From, someone rooting for you
+                        </p>
+
+                    </article>
+
+                    <!-- Sample letter about loneliness. -->
+                    <article class="letter-card sample-letter-card"
+                            data-theme="loneliness">
+
+                        <p class="letter-theme">You are not alone · Sample</p>
+
+                        <h3>To whoever needs to hear this,</h3>
+
+                        <p>
+                            Feeling alone can make it seem as though nobody
+                            understands. Your feelings still matter. You deserve
+                            people who listen, care, and make room for you.
+                            Reaching out to one safe person can be a beginning.
+                        </p>
+
+                        <p class="letter-signature">
+                            From, a fellow human
+                        </p>
+
+                    </article>
+
+                    <!-- Sample letter about strength. -->
+                    <article class="letter-card sample-letter-card"
+                            data-theme="strength">
+
+                        <p class="letter-theme">Quiet strength · Sample</p>
+
+                        <h3>Dear friend,</h3>
+
+                        <p>
+                            Strength is not always looking confident or having
+                            everything under control. Sometimes it is getting
+                            through today, admitting that things are hard, or
+                            allowing someone to help you. Those things count too.
+                        </p>
+
+                        <p class="letter-signature">
+                            From, someone who believes in you
+                        </p>
+
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- Announces how many approved and sample letters match the filter. -->
             <p id="filter-feedback" role="status" aria-live="polite"></p>
-        </section>
+
 
         <section class="write-letter" id="write-letter">
             <h2>Write a letter for someone</h2>

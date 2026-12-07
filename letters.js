@@ -53,22 +53,70 @@ document.addEventListener("DOMContentLoaded", function () {
     const functionUrl = `${SUPABASE_URL}/functions/v1/dynamic-api`;
     const lettersUrl = `${SUPABASE_URL}/rest/v1/hope_letters`;
 
-    // Filter approved and sample cards to match the selected theme.
+   
+    // =========================================
+    // LETTER FILTER
+    // Filters approved community letters and
+    // sample letters by their selected theme.
+    // =========================================
+
     function applyFilter() {
-        const cards = document.querySelectorAll(".letter-grid .letter-card");
-        let visibleCount = 0;
+
+        // Find every letter card in both letter collections.
+        const cards = document.querySelectorAll(
+            ".letter-grid .letter-card"
+        );
+
+        // Keep separate counts for approved and sample letters.
+        let communityCount = 0;
+        let sampleCount = 0;
+
+        // Check each letter against the selected theme.
         cards.forEach(function (card) {
-            const matches = filter.value === "all" || card.dataset.theme === filter.value;
+
+            const matches =
+                filter.value === "all" ||
+                card.dataset.theme === filter.value;
+
+            // Hide cards that do not match the selected theme.
             card.hidden = !matches;
-            if (matches) visibleCount++;
+
+            // Count approved community letters separately.
+            if (
+                matches &&
+                card.classList.contains("community-letter-card")
+            ) {
+                communityCount++;
+            }
+
+            // Count sample letters separately.
+            if (
+                matches &&
+                card.classList.contains("sample-letter-card")
+            ) {
+                sampleCount++;
+            }
         });
-        filterFeedback.textContent = `${visibleCount} letter(s) shown, including samples.`;
+
+        // Use the correct singular or plural wording.
+        const communityLabel =
+            communityCount === 1 ? "community letter" : "community letters";
+
+        const sampleLabel =
+            sampleCount === 1 ? "sample letter" : "sample letters";
+
+        // Display the results without combining the two categories.
+        filterFeedback.textContent =
+            `Showing ${communityCount} approved ${communityLabel} and ` +
+            `${sampleCount} ${sampleLabel}.`;
     }
+
 
     // Build letter cards with textContent to prevent submitted text from being interpreted as HTML.
     function createLetterCard(letter) {
         const card = document.createElement("article");
-        card.className = "letter-card";
+        // Identify this card as an approved community letter.
+        card.className = "letter-card community-letter-card";
         card.dataset.theme = letter.theme;
         const theme = document.createElement("p");
         theme.className = "letter-theme";

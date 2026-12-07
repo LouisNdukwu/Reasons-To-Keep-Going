@@ -792,6 +792,26 @@ footer p {
     margin: 10px 0;
 }
 
+
+/* =========================================
+SAMPLE LETTER APPEARANCE
+Gives example letters a slightly different
+appearance from approved community letters.
+========================================= */
+
+/* Light background and dashed border identify sample cards. */
+.sample-letter-card {
+    background-color: #f7f9fc;
+    border-style: dashed;
+}
+
+/* Makes the explanation above sample letters easy to read. */
+.sample-letter-note {
+    margin-top: -8px;
+    color: #555;
+}
+
+
 .letter-theme {
     font-size: 0.9rem;
     font-weight: bold;

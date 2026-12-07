@@ -1,0 +1,68 @@
+
+# =========================================
+# ENVIRONMENT FILES AND PRIVATE SECRETS
+# =========================================
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+
+# Credentials and secret folders
+credentials.json
+service-account*.json
+secrets/
+private-keys/
+
+# =========================================
+# DEPENDENCIES AND BUILD OUTPUT
+# =========================================
+node_modules/
+dist/
+build/
+coverage/
+
+# =========================================
+# DEPLOYMENT AND LOCAL TOOL DATA
+# =========================================
+.vercel/
+.wrangler/
+.supabase/.temp/
+
+# =========================================
+# LOGS AND TEST OUTPUT
+# =========================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+playwright-report/
+test-results/
+
+# =========================================
+# DATABASE EXPORTS AND BACKUPS
+# =========================================
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.backup
+
+# =========================================
+# OPERATING SYSTEM FILES
+# =========================================
+.DS_Store
+.DS_Store?
+Thumbs.db
+Desktop.ini
+
+# =========================================
+# LOCAL EDITOR WORKSPACE FILES
+# =========================================
+.vscode/*.code-workspace
